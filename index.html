@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneStore - Toko HP Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <a href="#" class="logo">Phone<span>Store.</span></a>
+
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#produk">Produk</a>
+            <a href="#riwayat">Pesanan Saya</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="cart-button" onclick="bukaKeranjang()">
+                Keranjang (<span id="jumlahKeranjang">0</span>)
+            </button>
+            <button id="btnLogin" class="login-button" onclick="bukaLogin()">
+                Login
+            </button>
+            <button id="btnLogout" class="login-button hidden" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- BERANDA -->
+    <section class="hero" id="beranda">
+        <div class="container hero-content">
+            <div>
+                <p class="eyebrow">SELAMAT DATANG DI PHONE STORE</p>
+                <h1>Temukan Smartphone <span>Impianmu</span></h1>
+                <p>
+                    Pilihan smartphone berkualitas dengan harga
+                    terbaik dan proses pemesanan yang mudah.
+                </p>
+                <a href="#produk" class="primary-button">Belanja Sekarang</a>
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800"
+                    alt="Smartphone"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="section container" id="produk">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">KOLEKSI KAMI</p>
+                <h2>Produk Smartphone</h2>
+            </div>
+            <input
+                type="search"
+                id="cariProduk"
+                placeholder="Cari nama HP..."
+                oninput="cariProduk()"
+            >
+        </div>
+
+        <div id="daftarProduk" class="product-grid">
+            <p>Memuat produk...</p>
+        </div>
+    </section>
+
+    <!-- RIWAYAT PESANAN -->
+    <section class="section history-section" id="riwayat">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TRANSAKSI KAMU</p>
+                    <h2>Riwayat Pesanan</h2>
+                </div>
+                <button class="outline-button" onclick="tampilkanRiwayatPesanan()">
+                    Refresh
+                </button>
+            </div>
+
+            <div id="daftarPesanan">
+                <p>Login untuk melihat riwayat pesanan.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <h3>PhoneStore.</h3>
+        <p>Belanja smartphone dengan mudah dan nyaman.</p>
+        <p>© 2026 PhoneStore. Semua Hak Dilindungi.</p>
+    </div>
+</footer>
+
+<!-- MODAL LOGIN -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <button class="close" onclick="tutupLogin()">&times;</button>
+
+        <h2 id="judulAuth">Login Akun</h2>
+        <p class="modal-description" id="deskripsiAuth">
+            Masuk untuk mulai berbelanja.
+        </p>
+
+        <form id="formAuth">
+            <div id="fieldNama" class="hidden">
+                <label>Nama Lengkap</label>
+                <input type="text" id="namaAkun" placeholder="Nama lengkap">
+            </div>
+
+            <label>Email</label>
+            <input type="email" id="emailAkun" required placeholder="email@example.com">
+
+            <label>Password</label>
+            <input type="password" id="passwordAkun" required minlength="6" placeholder="Minimal 6 karakter">
+
+            <button type="submit" id="btnAuth" class="primary-button full-button">
+                Login
+            </button>
+        </form>
+
+        <p class="switch-auth">
+            <span id="teksSwitch">Belum punya akun?</span>
+            <button type="button" id="btnSwitchAuth" onclick="ubahModeAuth()">
+                Daftar
+            </button>
+        </p>
+    </div>
+</div>
+
+<!-- MODAL KERANJANG -->
+<div class="modal" id="cartModal">
+    <div class="modal-content large-modal">
+        <button class="close" onclick="tutupKeranjang()">&times;</button>
+        <h2>Keranjang Belanja</h2>
+
+        <div id="isiKeranjang">
+            <p>Keranjang masih kosong.</p>
+        </div>
+
+        <div class="cart-footer">
+            <h3 id="totalKeranjang">Total: Rp0</h3>
+            <button class="primary-button full-button" onclick="bukaCheckout()">
+                Lanjut Checkout
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CHECKOUT -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-content">
+        <button class="close" onclick="tutupCheckout()">&times;</button>
+
+        <h2>Checkout Pesanan</h2>
+        <p class="modal-description">Lengkapi informasi pengiriman kamu.</p>
+
+        <form id="formCheckout">
+            <label>Nama Penerima</label>
+            <input type="text" id="namaPenerima" required>
+
+            <label>Nomor HP</label>
+            <input type="tel" id="noHp" required>
+
+            <label>Alamat Lengkap</label>
+            <textarea id="alamatPenerima" required></textarea>
+
+            <label>Metode Pembayaran</label>
+            <select id="metodePembayaran" required>
+                <option value="COD">COD (Bayar di Tempat)</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+            </select>
+
+            <h3 id="totalCheckout">Total: Rp0</h3>
+
+            <button type="submit" id="btnPesan" class="primary-button full-button">
+                Buat Pesanan
+            </button>
+        </form>
+    </div>
+</div>
+
+<div id="notifikasi" class="notification"></div>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
